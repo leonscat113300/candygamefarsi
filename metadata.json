@@ -1,0 +1,6 @@
+{
+  "name": "کندی گیم (CandyGame)",
+  "description": "استودیو بازی‌سازی موبایل کندی گیم — خالق بازی‌های چالش هوش و دنیای رنگ‌ها برای اندروید در گوگل‌پلی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
