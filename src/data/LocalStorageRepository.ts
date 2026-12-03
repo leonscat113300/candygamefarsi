@@ -45,18 +45,29 @@ function cloneDefaults(): CandyGameDataStore {
   });
 }
 
+function getSafeLocalStorage(): Storage | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const storage = window.localStorage;
+    return storage || null;
+  } catch {
+    return null;
+  }
+}
+
 export class LocalStorageRepository implements ContentRepository {
   private readStore(): CandyGameDataStore {
     const defaults = cloneDefaults();
-    if (typeof window === 'undefined' || !window.localStorage) {
+    const storage = getSafeLocalStorage();
+    if (!storage) {
       return defaults;
     }
 
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = storage.getItem(STORAGE_KEY);
       if (!raw) {
         for (const legacyKey of LEGACY_STORAGE_KEYS) {
-          const legacyRaw = window.localStorage.getItem(legacyKey);
+          const legacyRaw = storage.getItem(legacyKey);
           if (!legacyRaw) continue;
           try {
             const legacy = JSON.parse(legacyRaw) as Partial<CandyGameDataStore>;
@@ -300,11 +311,12 @@ export class LocalStorageRepository implements ContentRepository {
   }
 
   private writeStore(store: CandyGameDataStore): void {
-    if (typeof window === 'undefined' || !window.localStorage) {
+    const storage = getSafeLocalStorage();
+    if (!storage) {
       return;
     }
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      storage.setItem(STORAGE_KEY, JSON.stringify(store));
     } catch {
       // Ignore storage quota errors gracefully
     }
