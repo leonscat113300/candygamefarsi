@@ -552,6 +552,15 @@ export class LocalStorageRepository implements ContentRepository {
     }
     return store.contactSubmissions;
   }
+
+  getSnapshot(): CandyGameDataStore {
+    return this.readStore();
+  }
 }
 
-export const contentRepository: ContentRepository = new LocalStorageRepository();
+const localRepoInstance = new LocalStorageRepository();
+export const contentRepository: ContentRepository = localRepoInstance;
+
+export function getInitialContentSnapshot(): CandyGameDataStore {
+  return localRepoInstance.getSnapshot();
+}

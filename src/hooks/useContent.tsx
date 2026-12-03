@@ -1,5 +1,8 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { contentRepository } from '../data/LocalStorageRepository';
+import React, { createContext, useCallback, useContext, useState } from 'react';
+import {
+  contentRepository,
+  getInitialContentSnapshot,
+} from '../data/LocalStorageRepository';
 import {
   CandyGameDataStore,
   Category,
@@ -49,18 +52,16 @@ const ContentContext = createContext<ContentContextValue | null>(null);
 export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [store, setStore] = useState<CandyGameDataStore | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [store, setStore] = useState<CandyGameDataStore | null>(() =>
+    getInitialContentSnapshot()
+  );
+  const [loading, setLoading] = useState(false);
 
   const refresh = useCallback(async () => {
     const next = await contentRepository.getAll();
     setStore(next);
     setLoading(false);
   }, []);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
 
   const resetToDefaults = useCallback(async () => {
     const defaults = await contentRepository.resetToDefaults();
