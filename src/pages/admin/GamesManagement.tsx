@@ -28,11 +28,11 @@ export const GamesManagement: React.FC = () => {
   useEffect(() => {
     setHeaderMeta({
       title: 'مدیریت بازی‌ها',
-      subtitle: 'جستجو، فیلتر، مرتب‌سازی، انتشار و ویرایش عناوین کندی گیم',
+      subtitle: 'بگرد، فیلتر کن، مرتب کن و بازی‌های کندی گیم رو ویرایش کن',
       action: (
         <Link to="/admin/games/new">
           <Button variant="primary" size="sm" leftIcon={<PlusCircle size={15} />}>
-            افزودن بازی
+            بازی جدید
           </Button>
         </Link>
       ),
@@ -82,7 +82,7 @@ export const GamesManagement: React.FC = () => {
               setSearch(v);
               setPage(1);
             }}
-            placeholder="جستجو در بازی‌ها..."
+            placeholder="اسم بازی رو بگرد..."
           />
         </div>
 
@@ -120,8 +120,8 @@ export const GamesManagement: React.FC = () => {
             onChange={(v) => setSortBy(v as typeof sortBy)}
             options={[
               { value: 'order', label: 'ترتیب نمایش' },
-              { value: 'name-asc', label: 'نام (الف–ی)' },
-              { value: 'name-desc', label: 'نام (ی–الف)' },
+              { value: 'name-asc', label: 'اسم (الف تا ی)' },
+              { value: 'name-desc', label: 'اسم (ی تا الف)' },
             ]}
           />
         </div>
@@ -131,10 +131,10 @@ export const GamesManagement: React.FC = () => {
         {paginated.length === 0 ? (
           <div className="py-12 text-center space-y-3">
             <p className="font-display text-lg font-semibold text-white">
-              هیچ بازی‌ای با فیلترهای شما مطابقت ندارد
+              هیچ بازی‌ای با این فیلترها پیدا نشد!
             </p>
             <p className="text-sm text-[#cbc3d6]">
-              عبارت جستجو را تغییر دهید یا یک بازی جدید اضافه کنید.
+              عبارت جستجو رو عوض کن یا یه بازی جدید بساز.
             </p>
           </div>
         ) : (
@@ -146,9 +146,9 @@ export const GamesManagement: React.FC = () => {
                   {store.categories.length > 0 ? (
                     <th className="py-3 px-4 text-start">دسته‌بندی</th>
                   ) : null}
-                  <th className="py-3 px-4 text-start">پلتفرم / فروشگاه</th>
+                  <th className="py-3 px-4 text-start">پلتفرم / استورها</th>
                   <th className="py-3 px-4 text-start">وضعیت</th>
-                  <th className="py-3 ps-4 text-end">عملیات</th>
+                  <th className="py-3 ps-4 text-end">کارها</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10 text-sm">

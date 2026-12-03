@@ -14,11 +14,11 @@ import { NavigationConfig, PageContent, PageSlug } from '../../types/content';
 type ContentTab = PageSlug | 'footer';
 
 const TABS: Array<{ id: ContentTab; label: string }> = [
-  { id: 'home', label: 'خانه' },
-  { id: 'games', label: 'بازی‌ها' },
+  { id: 'home', label: 'خونه' },
+  { id: 'games', label: 'بازی‌هامون' },
   { id: 'brain-challenge', label: 'چالش هوش' },
   { id: 'color-world', label: 'دنیای رنگ‌ها' },
-  { id: 'about', label: 'درباره ما' },
+  { id: 'about', label: 'ما کی هستیم؟' },
   { id: 'contact', label: 'تماس با ما' },
   { id: 'footer', label: 'منو و پاورقی' },
 ];
@@ -34,8 +34,8 @@ export const WebsiteContent: React.FC = () => {
 
   useEffect(() => {
     setHeaderMeta({
-      title: 'مدیریت محتوای وب‌سایت',
-      subtitle: 'ویرایش تیترها، متن‌ها، دکمه‌های اقدام و پاورقی در تمام صفحات',
+      title: 'مدیریت متن‌های سایت',
+      subtitle: 'هر تیتر و متنی تو صفحات سایت هست رو اینجا راحت عوض کن',
     });
   }, [setHeaderMeta]);
 

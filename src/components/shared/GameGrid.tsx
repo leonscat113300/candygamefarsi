@@ -11,13 +11,13 @@ export interface GameGridProps {
 export const GameGrid: React.FC<GameGridProps> = ({
   games,
   categories,
-  emptyMessage = 'هیچ بازی‌ای با انتخاب فعلی شما مطابقت ندارد.',
+  emptyMessage = 'هیچ بازی‌ای با چیزی که انتخاب کردی پیدا نشد!',
 }) => {
   if (games.length === 0) {
     return (
       <div className="candy-glass-card rounded-[2rem] p-10 text-center">
         <p className="font-display text-xl font-semibold text-white">
-          بازی‌ای یافت نشد
+          بازی‌ای پیدا نشد!
         </p>
         <p className="mt-2 text-sm text-[#cbc3d6]">{emptyMessage}</p>
       </div>

@@ -13,7 +13,7 @@ export const PublicHeader: React.FC = () => {
     .filter((item) => item.visible)
     .sort((a, b) => a.order - b.order);
 
-  const ctaLabel = store?.navigation.ctaLabel || 'مشاهده بازی‌ها';
+  const ctaLabel = store?.navigation.ctaLabel || 'بازی‌ها رو ببین';
   const ctaPath = store?.navigation.ctaPath || '/games';
 
   return (

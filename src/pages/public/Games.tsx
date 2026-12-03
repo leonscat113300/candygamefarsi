@@ -34,11 +34,11 @@ export const Games: React.FC = () => {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        name: 'فهرست بازی‌های اندروید کندی گیم',
+        name: 'لیست بازی‌های اندروید کندی گیم',
         url: 'https://candygame.bond/games.html',
         description:
           store.seo.pages.games?.description ||
-          'بازی‌های رسمی اندروید ساخته استودیو کندی گیم را ببینید.',
+          'همه بازی‌های اندرویدی کندی گیم رو ببین.',
       },
       {
         '@type': 'BreadcrumbList',
@@ -46,13 +46,13 @@ export const Games: React.FC = () => {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'خانه',
+            name: 'خونه',
             item: 'https://candygame.bond/',
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'بازی‌ها',
+            name: 'بازی‌هامون',
             item: 'https://candygame.bond/games.html',
           },
         ],
@@ -101,14 +101,14 @@ export const Games: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-[#1d192c] border border-[#BDA7FF]/12">
           <p className="text-sm font-medium text-[#cbc3d6] px-2 tabular-nums">
-            نمایش {new Intl.NumberFormat('fa-IR').format(filteredGames.length)} بازی
+            {new Intl.NumberFormat('fa-IR').format(filteredGames.length)} تا بازی برات داریم
           </p>
 
           <div className="w-full sm:w-80">
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="جستجو در بازی‌ها..."
+              placeholder="اسم بازی رو بگرد..."
             />
           </div>
         </div>
@@ -116,7 +116,7 @@ export const Games: React.FC = () => {
         <GameGrid
           games={filteredGames}
           categories={store.categories}
-          emptyMessage="هیچ بازی منتشرشده‌ای با عبارت جستجوی شما مطابقت ندارد."
+          emptyMessage="هیچ بازی‌ای با چیزی که سرچ کردی پیدا نشد!"
         />
       </section>
     </>

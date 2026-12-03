@@ -25,13 +25,13 @@ export interface AdminSidebarProps {
 const ADMIN_NAV_ITEMS = [
   { label: 'داشبورد', path: '/admin', icon: LayoutDashboard, end: true },
   { label: 'بازی‌ها', path: '/admin/games', icon: Gamepad2, end: true },
-  { label: 'افزودن بازی', path: '/admin/games/new', icon: PlusCircle, end: true },
+  { label: 'بازی جدید', path: '/admin/games/new', icon: PlusCircle, end: true },
   { label: 'دسته‌بندی‌ها', path: '/admin/categories', icon: FolderKanban, end: true },
-  { label: 'دانلود و پیوندها', path: '/admin/downloads', icon: Link2, end: true },
-  { label: 'محتوای وب‌سایت', path: '/admin/content', icon: FileText, end: true },
+  { label: 'دانلود و لینک‌ها', path: '/admin/downloads', icon: Link2, end: true },
+  { label: 'متن‌های سایت', path: '/admin/content', icon: FileText, end: true },
   { label: 'استودیو و تماس', path: '/admin/studio-contact', icon: Building2, end: true },
   { label: 'تنظیمات سئو', path: '/admin/seo', icon: Globe, end: true },
-  { label: 'تنظیمات عمومی', path: '/admin/settings', icon: Settings, end: true },
+  { label: 'تنظیمات کلی', path: '/admin/settings', icon: Settings, end: true },
 ];
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({
@@ -86,7 +86,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           to="/"
           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[#1F1A35] border border-[#BDA7FF]/15 text-sm font-medium text-[#cebdff] hover:text-white hover:border-[#BDA7FF]/40 transition-colors"
         >
-          <span>مشاهده سایت عمومی</span>
+          <span>رفتن به سایت</span>
           <ExternalLink size={15} />
         </Link>
         {onSignOut ? (

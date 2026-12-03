@@ -44,7 +44,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {action}
           <Link to="/" className="hidden sm:inline-block">
             <Button variant="secondary" size="sm" rightIcon={<ExternalLink size={14} />}>
-              سایت عمومی
+              برو تو سایت
             </Button>
           </Link>
         </div>

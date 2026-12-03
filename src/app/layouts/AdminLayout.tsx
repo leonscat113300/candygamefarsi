@@ -51,7 +51,7 @@ export const AdminLayout: React.FC = () => {
     action?: React.ReactNode;
   }>({
     title: 'پنل مدیریت کندی گیم',
-    subtitle: 'مدیریت محتوای استودیو و فهرست بازی‌ها',
+    subtitle: 'مدیریت متن‌ها، بازی‌ها و لینک استورها',
   });
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export const AdminLayout: React.FC = () => {
   if (loading || !store || checkingSession) {
     return (
       <div className="min-h-screen bg-[#151123] flex items-center justify-center text-[#cbc3d6] text-sm">
-        در حال بارگذاری پنل مدیریت کندی گیم...
+        یه لحظه، پنل مدیریت داره لود می‌شه...
       </div>
     );
   }
@@ -116,7 +116,7 @@ export const AdminLayout: React.FC = () => {
 
     const trimmedUser = username.trim();
     if (!trimmedUser || !password) {
-      setAuthError('لطفاً ایمیل یا نام کاربری و رمز عبور خود را وارد کنید.');
+      setAuthError('ایمیل یا نام کاربری و رمز عبورت رو وارد کن!');
       return;
     }
 
@@ -132,18 +132,18 @@ export const AdminLayout: React.FC = () => {
       const code = (err as { code?: string })?.code;
       if (code === 'auth/operation-not-allowed') {
         setAuthError(
-          'ورود با ایمیل/رمز عبور باید در کنسول فایربیس (Authentication -> Sign-in method -> Email/Password) فعال شود.'
+          'ورود با ایمیل/رمز عبور باید تو کنسول فایربیس (Authentication -> Sign-in method -> Email/Password) فعال بشه.'
         );
       } else if (code === 'auth/unauthorized-domain') {
         setAuthError(
-          `دامنه ${window.location.hostname} را به بخش Authorized domains در کنسول فایربیس اضافه کنید.`
+          `دامنه ${window.location.hostname} رو به بخش Authorized domains تو کنسول فایربیس اضافه کن.`
         );
       } else if (code === 'auth/too-many-requests') {
         setAuthError(
-          'تلاش‌های ناموفق بیش از حد بوده است. لطفاً کمی صبر کنید و دوباره امتحان کنید.'
+          'خیلی تلاش ناموفق داشتی! یه کوچولو صبر کن و دوباره امتحان کن.'
         );
       } else {
-        setAuthError('ایمیل/نام کاربری یا رمز عبور نادرست است. دوباره تلاش کنید.');
+        setAuthError('ایمیل یا رمز عبورت اشتباهه، یه بار دیگه امتحان کن.');
       }
     } finally {
       setSigningIn(false);
@@ -155,21 +155,21 @@ export const AdminLayout: React.FC = () => {
     setAuthNotice('');
     const trimmedUser = username.trim();
     if (!trimmedUser || !trimmedUser.includes('@')) {
-      setAuthError('ابتدا نشانی ایمیل خود را در فیلد بالا وارد کنید تا لینک بازیابی ارسال شود.');
+      setAuthError('اول ایمیلت رو بالا بنویس تا لینک بازیابی رمز برات بفرستیم.');
       return;
     }
     setResettingPassword(true);
     try {
       await sendAdminPasswordReset(trimmedUser);
-      setAuthNotice(`لینک بازیابی رمز عبور به ${trimmedUser} ارسال شد.`);
+      setAuthNotice(`لینک بازیابی رمز عبور به ${trimmedUser} فرستاده شد.`);
     } catch (err) {
       const code = (err as { code?: string })?.code;
       if (code === 'auth/operation-not-allowed') {
         setAuthError(
-          'ابتدا روش ورود با ایمیل/رمز عبور را در کنسول فایربیس فعال کنید.'
+          'اول ورود با ایمیل/رمز عبور رو تو کنسول فایربیس فعال کن.'
         );
       } else {
-        setAuthError('ارسال ایمیل بازیابی رمز عبور ناموفق بود. لطفاً نشانی ایمیل را بررسی کنید.');
+        setAuthError('نشد ایمیل بازیابی بفرستیم، ببین ایمیل رو درست نوشتی یا نه.');
       }
     } finally {
       setResettingPassword(false);
@@ -208,7 +208,7 @@ export const AdminLayout: React.FC = () => {
               ورود به پنل مدیریت
             </h1>
             <p className="text-sm text-[#cbc3d6]">
-              با ایمیل یا نام کاربری مدیر و رمز عبور وارد شوید.
+              با ایمیل یا نام کاربری مدیر و رمزت وارد شو.
             </p>
           </div>
 
@@ -218,7 +218,7 @@ export const AdminLayout: React.FC = () => {
               dir="ltr"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="ایمیل یا نام کاربری را وارد کنید"
+              placeholder="ایمیل یا نام کاربری رو بنویس"
               autoComplete="username"
               required
             />
@@ -237,7 +237,7 @@ export const AdminLayout: React.FC = () => {
                   disabled={resettingPassword}
                   className="text-xs font-medium text-[#cebdff] hover:text-white transition-colors cursor-pointer"
                 >
-                  {resettingPassword ? 'در حال ارسال...' : 'فراموشی رمز عبور؟'}
+                  {resettingPassword ? 'داره ارسال می‌شه...' : 'رمزم یادم رفته!'}
                 </button>
               </div>
               <div className="relative">
@@ -247,7 +247,7 @@ export const AdminLayout: React.FC = () => {
                   dir="ltr"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="رمز عبور را وارد کنید"
+                  placeholder="رمز عبورت رو بنویس"
                   autoComplete="current-password"
                   required
                   className="w-full rounded-2xl bg-[#151123] border border-[#BDA7FF]/20 ps-4 pe-11 py-2.5 text-sm text-[#e7defa] placeholder-[#948e9f] focus:outline-none focus:border-[#BDA7FF] transition-colors"
@@ -282,7 +282,7 @@ export const AdminLayout: React.FC = () => {
               disabled={signingIn}
               className="w-full"
             >
-              {signingIn ? 'در حال ورود...' : 'ورود به پنل مدیریت'}
+              {signingIn ? 'داره وارد می‌شه...' : 'بزن بریم تو پنل'}
             </Button>
           </form>
 
@@ -292,7 +292,7 @@ export const AdminLayout: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#cebdff] hover:text-white transition-colors"
             >
               <ArrowLeft size={15} className="rtl:rotate-180" />
-              <span>بازگشت به وب‌سایت کندی گیم</span>
+              <span>برگشت به سایت کندی گیم</span>
             </Link>
           </div>
         </div>

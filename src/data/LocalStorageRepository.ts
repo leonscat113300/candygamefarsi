@@ -20,8 +20,8 @@ import {
 } from '../types/content';
 import { ContentRepository } from './ContentRepository';
 
-const LEGACY_STORAGE_KEY = 'candygame_cms_store_v1';
-const STORAGE_KEY = 'candygame_cms_store_fa_v1';
+const LEGACY_STORAGE_KEYS = ['candygame_cms_store_fa_v1', 'candygame_cms_store_v1'];
+const STORAGE_KEY = 'candygame_cms_store_fa_v2';
 
 function normalizeAssetUrl(url?: string): string {
   if (!url) return '';
@@ -55,8 +55,9 @@ export class LocalStorageRepository implements ContentRepository {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (legacyRaw) {
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          const legacyRaw = window.localStorage.getItem(legacyKey);
+          if (!legacyRaw) continue;
           try {
             const legacy = JSON.parse(legacyRaw) as Partial<CandyGameDataStore>;
             if (Array.isArray(legacy.games)) {
@@ -68,6 +69,8 @@ export class LocalStorageRepository implements ContentRepository {
                 return {
                   ...g,
                   googlePlayUrl: prev.googlePlayUrl || g.googlePlayUrl,
+                  cafeBazaarUrl: prev.cafeBazaarUrl || g.cafeBazaarUrl,
+                  myketUrl: prev.myketUrl || g.myketUrl,
                   packageId: prev.packageId || g.packageId,
                   version: prev.version || g.version,
                   screenshots:
@@ -80,6 +83,7 @@ export class LocalStorageRepository implements ContentRepository {
             if (Array.isArray(legacy.contactSubmissions)) {
               defaults.contactSubmissions = legacy.contactSubmissions;
             }
+            break;
           } catch {
             // Ignore malformed legacy store
           }

@@ -31,13 +31,13 @@ export const AboutUs: React.FC = () => {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'خانه',
+            name: 'خونه',
             item: 'https://candygame.bond/',
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'درباره ما',
+            name: 'ما کی هستیم؟',
             item: 'https://candygame.bond/about.html',
           },
         ],
@@ -83,7 +83,7 @@ export const AboutUs: React.FC = () => {
               <div className="aspect-video w-full overflow-hidden bg-[#151123] border-b border-[#BDA7FF]/10">
                 <img
                   src={storySection.image}
-                  alt={storySection.heading || 'داستان استودیوی ما'}
+                  alt={storySection.heading || 'قصه ما از کجا شروع شد؟'}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -93,7 +93,7 @@ export const AboutUs: React.FC = () => {
             ) : null}
             <div className="p-7 space-y-3 flex-1">
               <h2 className="font-display text-2xl font-bold text-white">
-                {storySection?.heading || 'داستان استودیوی ما'}
+                {storySection?.heading || 'قصه ما از کجا شروع شد؟'}
               </h2>
               <p className="text-sm text-[#cbc3d6] leading-relaxed">
                 {studio.fullStory || storySection?.body}
@@ -106,7 +106,7 @@ export const AboutUs: React.FC = () => {
               <div className="aspect-video w-full overflow-hidden bg-[#151123] border-b border-[#BDA7FF]/10">
                 <img
                   src={missionSection.image}
-                  alt={missionSection.heading || 'ماموریت ما'}
+                  alt={missionSection.heading || 'ماموریتمون چیه؟'}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -116,7 +116,7 @@ export const AboutUs: React.FC = () => {
             ) : null}
             <div className="p-7 space-y-3 flex-1">
               <h2 className="font-display text-2xl font-bold text-[#cebdff]">
-                {missionSection?.heading || 'ماموریت ما'}
+                {missionSection?.heading || 'ماموریتمون چیه؟'}
               </h2>
               <p className="text-sm text-[#cbc3d6] leading-relaxed">
                 {studio.mission}
@@ -129,7 +129,7 @@ export const AboutUs: React.FC = () => {
               <div className="aspect-video w-full overflow-hidden bg-[#151123] border-b border-[#BDA7FF]/10">
                 <img
                   src={visionSection.image}
-                  alt={visionSection.heading || 'چشم‌انداز ما'}
+                  alt={visionSection.heading || 'نگاهمون به آینده'}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -139,7 +139,7 @@ export const AboutUs: React.FC = () => {
             ) : null}
             <div className="p-7 space-y-3 flex-1">
               <h2 className="font-display text-2xl font-bold text-[#cebdff]">
-                {visionSection?.heading || 'چشم‌انداز ما'}
+                {visionSection?.heading || 'نگاهمون به آینده'}
               </h2>
               <p className="text-sm text-[#cbc3d6] leading-relaxed">
                 {studio.vision || visionSection?.body}

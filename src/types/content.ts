@@ -19,6 +19,8 @@ export interface Game {
   featuredImage?: string;
   screenshots: string[];
   googlePlayUrl?: string;
+  cafeBazaarUrl?: string;
+  myketUrl?: string;
   packageId?: string;
   version?: string;
   releaseDate?: string;
@@ -134,6 +136,8 @@ export interface ContactInfo {
   businessHours?: string;
   socialLinks: SocialLink[];
   googlePlayDeveloperUrl?: string;
+  cafeBazaarDeveloperUrl?: string;
+  myketDeveloperUrl?: string;
 }
 
 export interface SiteSEOConfig {

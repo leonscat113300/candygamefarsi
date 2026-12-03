@@ -558,7 +558,33 @@ export const StudioContact: React.FC = () => {
                 }
               />
               <FormInput
-                label="نشانی صفحه توسعه‌دهنده گوگل پلی"
+                label="آدرس صفحه توسعه‌دهنده کافه‌بازار"
+                type="url"
+                dir="ltr"
+                value={contactDraft.cafeBazaarDeveloperUrl || ''}
+                onChange={(e) =>
+                  setContactDraft({
+                    ...contactDraft,
+                    cafeBazaarDeveloperUrl: e.target.value,
+                  })
+                }
+                placeholder="https://cafebazaar.ir/developer/..."
+              />
+              <FormInput
+                label="آدرس صفحه توسعه‌دهنده مایکت"
+                type="url"
+                dir="ltr"
+                value={contactDraft.myketDeveloperUrl || ''}
+                onChange={(e) =>
+                  setContactDraft({
+                    ...contactDraft,
+                    myketDeveloperUrl: e.target.value,
+                  })
+                }
+                placeholder="https://myket.ir/developer/..."
+              />
+              <FormInput
+                label="آدرس صفحه توسعه‌دهنده گوگل‌پلی"
                 type="url"
                 dir="ltr"
                 value={contactDraft.googlePlayDeveloperUrl || ''}

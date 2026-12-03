@@ -25,11 +25,11 @@ export const Dashboard: React.FC = () => {
   useEffect(() => {
     setHeaderMeta({
       title: 'داشبورد مدیریت',
-      subtitle: 'نمای کلی کاتالوگ بازی‌های کندی گیم، دسته‌بندی‌ها و پیوندهای فروشگاه',
+      subtitle: 'یه نگاه کلی به بازی‌ها، دسته‌بندی‌ها و لینک استورهای کندی گیم',
       action: (
         <Link to="/admin/games/new">
           <Button variant="primary" size="sm" leftIcon={<PlusCircle size={15} />}>
-            افزودن بازی
+            بازی جدید
           </Button>
         </Link>
       ),
@@ -68,35 +68,37 @@ export const Dashboard: React.FC = () => {
   const totalGames = store.games.length;
   const publishedGames = store.games.filter((g) => g.status === 'published').length;
   const activeCategories = store.categories.filter((c) => c.status === 'active').length;
-  const configuredLinks = store.games.filter((g) => Boolean(g.googlePlayUrl)).length;
+  const configuredLinks = store.games.filter((g) =>
+    Boolean(g.cafeBazaarUrl || g.myketUrl || g.googlePlayUrl)
+  ).length;
   const newMessages = activeMessages.filter((m) => m.status === 'new').length;
 
   const summaryCards = [
     {
-      label: 'کل بازی‌ها',
+      label: 'همه بازی‌ها',
       value: fmt(totalGames),
-      meta: `${fmt(publishedGames)} منتشرشده`,
+      meta: `${fmt(publishedGames)} تا منتشرشده`,
       icon: Gamepad2,
       to: '/admin/games',
     },
     {
       label: 'دسته‌بندی‌ها',
       value: fmt(store.categories.length),
-      meta: `${fmt(activeCategories)} فعال`,
+      meta: `${fmt(activeCategories)} تا فعال`,
       icon: FolderKanban,
       to: '/admin/categories',
     },
     {
-      label: 'پیوندهای گوگل پلی',
+      label: 'لینک استورها',
       value: `${fmt(configuredLinks)}/${fmt(totalGames)}`,
-      meta: 'نشانی‌های ثبت‌شده فروشگاه',
+      meta: 'کافه‌بازار، مایکت و گوگل‌پلی',
       icon: Link2,
       to: '/admin/downloads',
     },
     {
-      label: 'پیام‌های ورودی',
+      label: 'پیام‌های رسیده',
       value: fmt(activeMessages.length),
-      meta: `${fmt(newMessages)} خوانده‌نشده`,
+      meta: `${fmt(newMessages)} تا نخونده`,
       icon: MessageSquare,
       to: '/admin/studio-contact?tab=inbox',
     },
@@ -142,7 +144,7 @@ export const Dashboard: React.FC = () => {
               to="/admin/games"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#cebdff] hover:text-white"
             >
-              <span>مدیریت همه</span>
+              <span>مدیریت همه‌شون</span>
               <ArrowRight size={14} className="rtl:rotate-180" />
             </Link>
           </div>
@@ -199,7 +201,7 @@ export const Dashboard: React.FC = () => {
           <div className="space-y-3">
             {store.categories.length === 0 ? (
               <div className="p-4 rounded-2xl bg-[#151123] border border-[#BDA7FF]/12 text-xs text-[#948e9f]">
-                هیچ دسته‌بندی ثبت نشده است. بازی‌ها بدون برچسب دسته‌بندی نمایش داده می‌شوند.
+                هنوز هیچ دسته‌بندی نساختی؛ الان بازی‌ها بدون برچسب دسته‌بندی نشون داده می‌شن.
               </div>
             ) : (
               store.categories.map((cat) => {
@@ -227,7 +229,7 @@ export const Dashboard: React.FC = () => {
           <div className="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link to="/admin/content">
               <Button variant="secondary" size="sm" className="w-full">
-                ویرایش متن سایت
+                ویرایش متن‌های سایت
               </Button>
             </Link>
             <Link to="/admin/seo">

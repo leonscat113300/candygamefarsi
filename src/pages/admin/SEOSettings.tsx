@@ -13,12 +13,12 @@ import { PageSlug, SiteSEOConfig } from '../../types/content';
 type SEOTab = 'default' | PageSlug;
 
 const SEO_TABS: Array<{ id: SEOTab; label: string }> = [
-  { id: 'default', label: 'پیش‌فرض سراسری' },
-  { id: 'home', label: 'خانه' },
-  { id: 'games', label: 'بازی‌ها' },
+  { id: 'default', label: 'پیش‌فرض سایت' },
+  { id: 'home', label: 'خونه' },
+  { id: 'games', label: 'بازی‌هامون' },
   { id: 'brain-challenge', label: 'چالش هوش' },
   { id: 'color-world', label: 'دنیای رنگ‌ها' },
-  { id: 'about', label: 'درباره ما' },
+  { id: 'about', label: 'ما کی هستیم؟' },
   { id: 'contact', label: 'تماس با ما' },
 ];
 
@@ -33,7 +33,7 @@ export const SEOSettings: React.FC = () => {
   useEffect(() => {
     setHeaderMeta({
       title: 'تنظیمات سئو',
-      subtitle: 'مدیریت عنوان صفحات، توضیحات متا، نشانی‌های کانونیکال و کارت‌های OpenGraph',
+      subtitle: 'عنوان صفحات، توضیحات گوگل و لینک‌های اشتراک‌گذاری رو اینجا بچین',
     });
   }, [setHeaderMeta]);
 

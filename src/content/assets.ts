@@ -8,7 +8,7 @@ export interface AssetEntry {
 }
 
 /**
- * Central asset registry for CandyGame.
+ * رجیستری مرکزی فایل‌ها و تصاویر استودیو کندی گیم
  */
 export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   logo: {
@@ -37,7 +37,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   pillarErgonomics: {
     id: 'pillar-ergonomics',
-    label: 'تصویر ارگونومی لمسی موبایل',
+    label: 'تصویر خوش‌دست بودن روی موبایل',
     expectedFilename: 'pillar_ergonomics_1795677108435.jpg',
     url: './src/assets/images/pillar_ergonomics_1795677108435.jpg',
     kind: 'illustration',
@@ -45,7 +45,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   pillarVisualIdentity: {
     id: 'pillar-visual-identity',
-    label: 'تصویر هویت بصری گویا',
+    label: 'تصویر رنگ و لعاب شاد بازی‌ها',
     expectedFilename: 'pillar_visual_identity_1795677109221.jpg',
     url: './src/assets/images/pillar_visual_identity_1795677109221.jpg',
     kind: 'illustration',
@@ -53,7 +53,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   pillarReplayability: {
     id: 'pillar-replayability',
-    label: 'تصویر ارزش تکرار هدفمند',
+    label: 'تصویر بازی‌هایی که تکراری نمی‌شن',
     expectedFilename: 'pillar_replayability_1795677109473.jpg',
     url: './src/assets/images/pillar_replayability_1795677109473.jpg',
     kind: 'illustration',
@@ -61,7 +61,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutStudioStory: {
     id: 'about-studio-story',
-    label: 'تصویر داستان استودیو',
+    label: 'تصویر داستان استودیومون',
     expectedFilename: 'about_studio_story_1795677109027.jpg',
     url: './src/assets/images/about_studio_story_1795677109027.jpg',
     kind: 'illustration',
@@ -69,7 +69,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutMissionVision: {
     id: 'about-mission-vision',
-    label: 'تصویر ماموریت استودیو',
+    label: 'تصویر ماموریتمون',
     expectedFilename: 'about_mission_vision_1795677109801.jpg',
     url: './src/assets/images/about_mission_vision_1795677109801.jpg',
     kind: 'illustration',
@@ -77,7 +77,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutVision: {
     id: 'about-vision',
-    label: 'تصویر چشم‌انداز استودیو',
+    label: 'تصویر نگاهمون به آینده',
     expectedFilename: 'about_vision_1795678955304.jpg',
     url: './src/assets/images/about_vision_1795678955304.jpg',
     kind: 'illustration',
@@ -85,7 +85,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutValueClarity: {
     id: 'about-value-clarity',
-    label: 'تصویر شفافیت و تمرکز بر بازیکن',
+    label: 'تصویر سادگی و راحتی بازیکن',
     expectedFilename: 'about_value_clarity_1795677110888.jpg',
     url: './src/assets/images/about_value_clarity_1795677110888.jpg',
     kind: 'illustration',
@@ -93,7 +93,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutValueCraft: {
     id: 'about-value-craft',
-    label: 'تصویر ظرافت خلاقانه',
+    label: 'تصویر ظرافت و جزئیات',
     expectedFilename: 'about_value_craft_1795677111493.jpg',
     url: './src/assets/images/about_value_craft_1795677111493.jpg',
     kind: 'illustration',
@@ -101,7 +101,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   },
   aboutValueEngineering: {
     id: 'about-value-engineering',
-    label: 'تصویر مهندسی پایدار',
+    label: 'تصویر اجرای سبک و بی‌نقص',
     expectedFilename: 'about_value_engineering_1795677112020.jpg',
     url: './src/assets/images/about_value_engineering_1795677112020.jpg',
     kind: 'illustration',

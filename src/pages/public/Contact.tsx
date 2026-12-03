@@ -28,13 +28,13 @@ export const Contact: React.FC = () => {
     setError('');
 
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('لطفاً نام، ایمیل و متن پیام خود را وارد کنید.');
+      setError('اسم، ایمیل و متن پیامت رو یادت نره پر کنی!');
       return;
     }
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
     if (!emailOk) {
-      setError('لطفاً یک نشانی ایمیل معتبر وارد کنید.');
+      setError('انگار ایمیلت درست نیست، یه بار دیگه چکش کن.');
       return;
     }
 
@@ -48,7 +48,7 @@ export const Contact: React.FC = () => {
           body: JSON.stringify({
             name: name.trim(),
             email: email.trim(),
-            subject: subject.trim() || 'پرسش عمومی',
+            subject: subject.trim() || 'سوال عمومی',
             message: message.trim(),
           }),
         });
@@ -67,7 +67,7 @@ export const Contact: React.FC = () => {
           const payload = (await response.json().catch(() => ({}))) as {
             error?: string;
           };
-          setError(payload.error || 'امکان ارسال پیام شما در حال حاضر وجود ندارد.');
+          setError(payload.error || 'الان نشد پیامت رو بفرستیم، یه بار دیگه امتحان کن.');
           return;
         }
       } catch {
@@ -77,7 +77,7 @@ export const Contact: React.FC = () => {
       await addContactSubmission({
         name: name.trim(),
         email: email.trim(),
-        subject: subject.trim() || 'پرسش عمومی',
+        subject: subject.trim() || 'سوال عمومی',
         message: message.trim(),
       });
 
@@ -91,7 +91,7 @@ export const Contact: React.FC = () => {
       setMessage('');
       setSubmitted(true);
     } catch {
-      setError('ذخیره پیام با خطا مواجه شد. لطفاً مستقیماً به ما ایمیل بزنید.');
+      setError('موقع ذخیره پیامت یه مشکلی پیش اومد. می‌تونی مستقیم بهمون ایمیل بزنی.');
     } finally {
       setSending(false);
     }
@@ -106,7 +106,7 @@ export const Contact: React.FC = () => {
         url: 'https://candygame.bond/contact.html',
         description:
           store.seo.pages.contact?.description ||
-          'از طریق ایمیل support@candygame.bond با کندی گیم در ارتباط باشید.',
+          'از طریق ایمیل support@candygame.bond با کندی گیم در ارتباط باش.',
       },
       {
         '@type': 'BreadcrumbList',
@@ -114,7 +114,7 @@ export const Contact: React.FC = () => {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'خانه',
+            name: 'خونه',
             item: 'https://candygame.bond/',
           },
           {
@@ -151,7 +151,7 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-7 candy-glass-card rounded-[2rem] p-7 sm:p-9 space-y-6">
             <div className="space-y-1.5">
               <h2 className="font-display text-2xl font-bold text-white">
-                {page.sections.formIntro?.heading || 'ارسال پیام'}
+                {page.sections.formIntro?.heading || 'برامون پیام بفرست'}
               </h2>
               <p className="text-sm text-[#cbc3d6] leading-relaxed">
                 {page.sections.formIntro?.body}
@@ -160,34 +160,34 @@ export const Contact: React.FC = () => {
 
             {!settings.enableContactForm ? (
               <div className="rounded-2xl bg-[#151123] border border-[#BDA7FF]/15 p-6 text-sm text-[#cbc3d6]">
-                فرم تماس در حال حاضر در تنظیمات عمومی غیرفعال است.
+                فرم تماس فعلاً تو تنظیمات سایت غیرفعاله.
               </div>
             ) : submitted ? (
               <div className="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-emerald-300 font-semibold">
                   <CheckCircle2 size={20} />
-                  <span>پیام شما دریافت شد</span>
+                  <span>دمت گرم! پیامت رسید</span>
                 </div>
                 <p className="text-sm text-[#e7defa] leading-relaxed">
-                  از تماس شما با کندی گیم سپاسگزاریم. پیام شما به صندوق ورودی استودیو (
-                  <span dir="ltr">{contact.email || 'support@candygame.bond'}</span>) ارسال شد.
+                  ممنون که به کندی گیم پیام دادی! پیامت یه راست رفت تو صندوق استودیو (
+                  <span dir="ltr">{contact.email || 'support@candygame.bond'}</span>) و به‌زودی می‌خونیمش.
                 </p>
                 <Button variant="secondary" size="sm" onClick={() => setSubmitted(false)}>
-                  ارسال پیام دیگر
+                  یه پیام دیگه بفرست
                 </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormInput
-                    label="نام شما"
+                    label="اسمت چیه؟"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="مثلاً سارا محمدی"
+                    placeholder="مثلاً سارا"
                     required
                   />
                   <FormInput
-                    label="نشانی ایمیل"
+                    label="ایمیلت"
                     type="email"
                     dir="ltr"
                     value={email}
@@ -201,15 +201,15 @@ export const Contact: React.FC = () => {
                   label="موضوع"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="بازخورد بازیکن، رسانه یا پیشنهاد همکاری"
+                  placeholder="نظر درباره بازی، پیشنهاد یا همکاری"
                 />
 
                 <FormTextarea
-                  label="متن پیام"
+                  label="چی می‌خوای بهمون بگی؟"
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="چگونه می‌توانیم به شما کمک کنیم؟"
+                  placeholder="هر سوال یا پیشنهادی داری اینجا بنویس..."
                   required
                 />
 
@@ -224,7 +224,7 @@ export const Contact: React.FC = () => {
                   disabled={sending}
                   rightIcon={<Send size={16} className="rtl:rotate-180" />}
                 >
-                  {sending ? 'در حال ارسال...' : 'ارسال پیام'}
+                  {sending ? 'داره ارسال می‌شه...' : 'بفرست بره'}
                 </Button>
               </form>
             )}
@@ -233,7 +233,7 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-5 candy-glass-card rounded-[2rem] p-7 sm:p-9 space-y-6">
             <div className="space-y-1.5">
               <h2 className="font-display text-2xl font-bold text-white">
-                {page.sections.directDetails?.heading || 'اطلاعات تماس استودیو'}
+                {page.sections.directDetails?.heading || 'راه‌های ارتباطی ما'}
               </h2>
               <p className="text-sm text-[#cbc3d6] leading-relaxed">
                 {page.sections.directDetails?.body}
@@ -261,7 +261,7 @@ export const Contact: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Mail size={18} className="text-[#BDA7FF] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs text-[#948e9f]">پشتیبانی بازیکنان</p>
+                    <p className="text-xs text-[#948e9f]">پشتیبانی بازیکن‌ها</p>
                     <a
                       href={`mailto:${contact.supportEmail}`}
                       dir="ltr"
@@ -277,7 +277,7 @@ export const Contact: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Phone size={18} className="text-[#BDA7FF] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs text-[#948e9f]">تلفن</p>
+                    <p className="text-xs text-[#948e9f]">شماره تماس</p>
                     <p className="text-white" dir="ltr">{contact.phone}</p>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export const Contact: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <MapPin size={18} className="text-[#BDA7FF] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs text-[#948e9f]">نشانی</p>
+                    <p className="text-xs text-[#948e9f]">آدرس</p>
                     <p className="text-white">{contact.address}</p>
                   </div>
                 </div>

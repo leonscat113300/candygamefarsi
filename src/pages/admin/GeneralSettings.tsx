@@ -254,10 +254,10 @@ export const GeneralSettings: React.FC = () => {
       <div className="candy-glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="font-display text-lg font-bold text-white">
-            بازنشانی داده‌های محلی استودیو
+            برگردوندن تنظیمات به حالت اول
           </h2>
           <p className="text-sm text-[#cbc3d6]">
-            تمامی بازی‌ها، صفحات، سئو و مشخصات استودیو را به مقادیر اولیه کندی گیم بازگردانید.
+            همه بازی‌ها، صفحه‌ها، سئو و مشخصات استودیو رو برگردون به حالت اولیه کندی گیم.
           </p>
         </div>
         <Button
@@ -266,7 +266,7 @@ export const GeneralSettings: React.FC = () => {
           leftIcon={<RotateCcw size={15} />}
           onClick={() => setConfirmReset(true)}
         >
-          بازنشانی به پیش‌فرض
+          بازگشت به پیش‌فرض
         </Button>
       </div>
 
@@ -275,11 +275,11 @@ export const GeneralSettings: React.FC = () => {
         onClose={() => setConfirmReset(false)}
         onConfirm={async () => {
           await resetToDefaults();
-          setToast('تمام محتوای محلی به مقادیر اولیه کندی گیم بازگردانده شد.');
+          setToast('همه چی برگشت به حالت اولیه کندی گیم!');
         }}
-        title="بازنشانی داده‌های استودیو"
-        message="این کار تمام ویرایش‌های ذخیره‌شده در localStorage را پاک کرده و محتوای اولیه کندی گیم را بازیابی می‌کند. ادامه می‌دهید؟"
-        confirmLabel="بازنشانی داده‌ها"
+        title="برگردوندن اطلاعات استودیو"
+        message="با این کار همه تغییراتی که تو مرورگر ذخیره کردی پاک می‌شه و متن‌های اولیه کندی گیم برمی‌گرده. مطمئنی؟"
+        confirmLabel="آره، برگردون"
       />
 
       {toast ? <Toast message={toast} onDismiss={() => setToast('')} /> : null}

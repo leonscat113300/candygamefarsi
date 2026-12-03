@@ -32,11 +32,13 @@ export const GameEditor: React.FC = () => {
     fullDescription: '',
     categoryId: store?.categories[0]?.id || '',
     platform: ['اندروید'],
-    storeName: 'گوگل پلی',
+    storeName: 'کافه‌بازار، مایکت و گوگل‌پلی',
     icon: '',
     featuredImage: '',
     screenshots: [],
     googlePlayUrl: '',
+    cafeBazaarUrl: '',
+    myketUrl: '',
     packageId: '',
     version: '',
     releaseDate: '',
@@ -60,8 +62,8 @@ export const GameEditor: React.FC = () => {
     setHeaderMeta({
       title: isEditing
         ? `ویرایش بازی: ${existingGame?.name || 'بازی'}`
-        : 'افزودن بازی جدید',
-      subtitle: 'پیکربندی اطلاعات بازی، پیوند فروشگاه، تصاویر و سئو',
+        : 'ساخت بازی جدید',
+      subtitle: 'اطلاعات بازی، لینک استورها (کافه‌بازار، مایکت، گوگل‌پلی)، عکس‌ها و سئو رو تنظیم کن',
       action: (
         <Button
           variant="secondary"
@@ -69,7 +71,7 @@ export const GameEditor: React.FC = () => {
           leftIcon={<ArrowLeft size={14} className="rtl:rotate-180" />}
           onClick={() => navigate('/admin/games')}
         >
-          بازگشت به بازی‌ها
+          برگشت به بازی‌ها
         </Button>
       ),
     });
@@ -86,9 +88,9 @@ export const GameEditor: React.FC = () => {
   if (isEditing && !existingGame) {
     return (
       <div className="candy-glass-card rounded-[2rem] p-8 text-center space-y-4">
-        <p className="font-display text-xl font-bold text-white">بازی یافت نشد</p>
+        <p className="font-display text-xl font-bold text-white">بازی پیدا نشد!</p>
         <Button variant="primary" onClick={() => navigate('/admin/games')}>
-          بازگشت به مدیریت بازی‌ها
+          برگشت به مدیریت بازی‌ها
         </Button>
       </div>
     );
@@ -106,7 +108,7 @@ export const GameEditor: React.FC = () => {
     setError('');
 
     if (!form.name.trim() || !form.slug.trim()) {
-      setError('نام بازی و نامک (Slug) نشانی الزامی هستند.');
+      setError('اسم بازی و نامک (Slug) آدرس رو حتماً بنویس.');
       return;
     }
 
@@ -127,14 +129,14 @@ export const GameEditor: React.FC = () => {
     try {
       if (isEditing) {
         await updateGame(form.id, payload);
-        setToast('اطلاعات بازی با موفقیت ذخیره شد.');
+        setToast('اطلاعات بازی ذخیره شد!');
       } else {
         await createGame(payload);
-        setToast('بازی جدید ایجاد شد.');
+        setToast('بازی جدید ساخته شد!');
         navigate(`/admin/games/${payload.id}/edit`);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'ذخیره اطلاعات بازی ناموفق بود.');
+      setError(err instanceof Error ? err.message : 'ذخیره اطلاعات بازی با خطا خورد.');
     }
   };
 
@@ -143,14 +145,14 @@ export const GameEditor: React.FC = () => {
       <div className="candy-glass-card rounded-[2rem] p-6 sm:p-8 space-y-5">
         <div className="flex items-center justify-between gap-4">
           <h2 className="font-display text-xl font-bold text-white">
-            اطلاعات پایه
+            اطلاعات اصلی بازی
           </h2>
           <GameIcon game={form} size="md" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormInput
-            label="نام بازی"
+            label="اسم بازی"
             value={form.name}
             onChange={(e) => {
               const nextName = e.target.value;
@@ -164,7 +166,7 @@ export const GameEditor: React.FC = () => {
             required
           />
           <FormInput
-            label="نامک نشانی (Slug)"
+            label="نامک آدرس (Slug)"
             dir="ltr"
             value={form.slug}
             onChange={(e) => setForm({ ...form, slug: e.target.value })}
@@ -213,7 +215,7 @@ export const GameEditor: React.FC = () => {
           rows={2}
           value={form.shortDescription}
           onChange={(e) => setForm({ ...form, shortDescription: e.target.value })}
-          placeholder="خلاصه کوتاهی که در کارت بازی نمایش داده می‌شود"
+          placeholder="یه خلاصه باحال که رو کارت بازی نشون داده می‌شه"
         />
 
         <FormTextarea
@@ -221,7 +223,7 @@ export const GameEditor: React.FC = () => {
           rows={5}
           value={form.fullDescription}
           onChange={(e) => setForm({ ...form, fullDescription: e.target.value })}
-          placeholder="معرفی کامل که در صفحه جزئیات بازی نمایش داده می‌شود"
+          placeholder="معرفی کامل که تو صفحه خود بازی نشون داده می‌شه"
         />
 
         <label className="inline-flex items-center gap-3 cursor-pointer pt-1">
@@ -232,7 +234,7 @@ export const GameEditor: React.FC = () => {
             className="w-4 h-4 accent-[#7652D6] rounded"
           />
           <span className="text-sm font-medium text-[#e7defa]">
-            نمایش این بازی در بخش عناوین برگزیده صفحه اصلی
+            این بازی رو تو بخش بازی‌های ویژه صفحه اصلی نشون بده
           </span>
         </label>
       </div>
@@ -240,12 +242,12 @@ export const GameEditor: React.FC = () => {
       {/* پلتفرم و فروشگاه */}
       <div className="candy-glass-card rounded-[2rem] p-6 sm:p-8 space-y-5">
         <h2 className="font-display text-xl font-bold text-white">
-          جزئیات پلتفرم و فروشگاه
+          پلتفرم و لینک استورها
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormInput
-            label="پلتفرم‌ها (جداشده با کاما)"
+            label="پلتفرم‌ها (با کاما جدا کن)"
             value={form.platform.join(', ')}
             onChange={(e) =>
               setForm({
@@ -259,13 +261,29 @@ export const GameEditor: React.FC = () => {
             placeholder="اندروید"
           />
           <FormInput
-            label="نام فروشگاه"
+            label="نام استورها"
             value={form.storeName}
             onChange={(e) => setForm({ ...form, storeName: e.target.value })}
-            placeholder="گوگل پلی"
+            placeholder="کافه‌بازار، مایکت و گوگل‌پلی"
           />
           <FormInput
-            label="نشانی گوگل پلی"
+            label="لینک کافه‌بازار"
+            type="url"
+            dir="ltr"
+            value={form.cafeBazaarUrl || ''}
+            onChange={(e) => setForm({ ...form, cafeBazaarUrl: e.target.value })}
+            placeholder="https://cafebazaar.ir/app/..."
+          />
+          <FormInput
+            label="لینک مایکت"
+            type="url"
+            dir="ltr"
+            value={form.myketUrl || ''}
+            onChange={(e) => setForm({ ...form, myketUrl: e.target.value })}
+            placeholder="https://myket.ir/app/..."
+          />
+          <FormInput
+            label="لینک گوگل‌پلی"
             type="url"
             dir="ltr"
             value={form.googlePlayUrl || ''}

@@ -10,7 +10,7 @@ export const PublicLayout: React.FC = () => {
   if (loading || !store) {
     return (
       <div className="min-h-screen bg-[#151123] flex items-center justify-center text-[#cbc3d6] text-sm">
-        در حال بارگذاری کندی گیم...
+        یه لحظه وایسا، کندی گیم داره بالا میاد...
       </div>
     );
   }
@@ -24,7 +24,7 @@ export const PublicLayout: React.FC = () => {
       <PublicHeader />
       {store.settings.maintenanceMode ? (
         <div className="relative z-10 bg-amber-500/15 border-b border-amber-400/25 px-5 py-2.5 text-center text-xs text-amber-200">
-          حالت تعمیر و نگهداری در تنظیمات عمومی فعال است.
+          الان داریم رو سایت یه سری دستکاری و به‌روزرسانی انجام می‌دیم، حواست باشه!
         </div>
       ) : null}
       <main className="relative z-10 flex-1">

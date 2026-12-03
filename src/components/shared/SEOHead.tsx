@@ -37,7 +37,7 @@ function resolveAbsoluteUrl(value?: string, fallbackPath = '/'): string {
 export const SEOHead: React.FC<SEOHeadProps> = ({
   seo,
   fallbackTitle = 'کندی گیم — استودیو بازی‌سازی موبایل | چالش هوش و دنیای رنگ‌ها',
-  fallbackDescription = 'کندی گیم یک استودیو مستقل بازی‌سازی موبایل است که بازی‌های «چالش هوش» و «دنیای رنگ‌ها» را برای اندروید در گوگل‌پلی تولید می‌کند.',
+  fallbackDescription = 'کندی گیم یه استودیو مستقل بازی‌سازی موبایله که بازی‌های «چالش هوش» و «دنیای رنگ‌ها» رو برای اندروید تو کافه‌بازار، مایکت و گوگل‌پلی منتشر می‌کنه.',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd,
 }) => {

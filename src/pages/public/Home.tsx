@@ -44,7 +44,7 @@ export const Home: React.FC = () => {
       },
       {
         '@type': 'ItemList',
-        name: 'بازی‌های ویژه اندروید کندی گیم',
+        name: 'بازی‌های خفن اندروید کندی گیم',
         itemListElement: displayGames.map((g, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -118,7 +118,7 @@ export const Home: React.FC = () => {
                   page.hero.image ||
                   './src/assets/images/hero_mobile_studio_1795718243643.jpg'
                 }
-                alt="میز کار استودیو بازی‌سازی موبایل کندی گیم با نمونه‌های بازی فکری و رنگ‌آمیزی"
+                alt="میز کار استودیو بازی‌سازی موبایل کندی گیم با بازی‌های فکری و رنگ‌آمیزی"
                 width={1200}
                 height={900}
                 loading="eager"

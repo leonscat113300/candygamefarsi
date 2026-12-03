@@ -52,7 +52,7 @@ export default defineConfig(() => {
     </script>
   </head>
   <body style="background:#151123;color:#e7defa;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-    در حال انتقال به کندی گیم...
+    یه لحظه، داریم می‌ریم تو کندی گیم...
   </body>
 </html>
 `,

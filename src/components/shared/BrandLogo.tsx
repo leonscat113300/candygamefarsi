@@ -26,7 +26,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ compact = false }) => {
         </span>
       )}
       {!compact ? (
-        <span className="font-display text-lg font-bold tracking-tight text-white">
+        <span className="font-display text-lg font-bold tracking-normal text-white">
           {studioName}
         </span>
       ) : null}

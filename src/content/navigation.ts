@@ -2,25 +2,25 @@ import { NavigationConfig } from '../types/content';
 
 export const INITIAL_NAVIGATION: NavigationConfig = {
   headerItems: [
-    { id: 'nav-home', label: 'خانه', path: '/', order: 1, visible: true },
-    { id: 'nav-games', label: 'بازی‌ها', path: '/games', order: 2, visible: true },
-    { id: 'nav-about', label: 'درباره ما', path: '/about', order: 3, visible: true },
+    { id: 'nav-home', label: 'خونه', path: '/', order: 1, visible: true },
+    { id: 'nav-games', label: 'بازی‌هامون', path: '/games', order: 2, visible: true },
+    { id: 'nav-about', label: 'ما کی هستیم؟', path: '/about', order: 3, visible: true },
     { id: 'nav-contact', label: 'تماس با ما', path: '/contact', order: 4, visible: true },
   ],
-  ctaLabel: 'مشاهده بازی‌ها',
+  ctaLabel: 'بازی‌ها رو ببین',
   ctaPath: '/games',
   footer: {
     tagline:
-      'استودیو مستقل توسعه بازی‌های موبایل برای خلق تجربه‌های جذاب و باکیفیت در پلتفرم اندروید.',
-    copyrightText: 'استودیو کندی گیم. تمامی حقوق محفوظ است.',
+      'یه استودیو مستقل و پرانرژی برای ساخت بازی‌های موبایلی باحال و باکیفیت روی اندروید.',
+    copyrightText: 'استودیو کندی گیم — همه حقوقش مال خودمونه.',
     columns: [
       {
         id: 'col-studio',
         title: 'استودیو',
         links: [
-          { id: 'f-home', label: 'خانه', path: '/', order: 1, visible: true },
-          { id: 'f-games', label: 'بازی‌ها', path: '/games', order: 2, visible: true },
-          { id: 'f-about', label: 'درباره ما', path: '/about', order: 3, visible: true },
+          { id: 'f-home', label: 'خونه', path: '/', order: 1, visible: true },
+          { id: 'f-games', label: 'بازی‌هامون', path: '/games', order: 2, visible: true },
+          { id: 'f-about', label: 'ما کی هستیم؟', path: '/about', order: 3, visible: true },
           { id: 'f-contact', label: 'تماس با ما', path: '/contact', order: 4, visible: true },
         ],
       },

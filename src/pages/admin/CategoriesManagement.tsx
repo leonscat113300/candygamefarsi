@@ -134,14 +134,14 @@ export const CategoriesManagement: React.FC = () => {
           />
         </div>
         <p className="text-xs text-[#cbc3d6] tabular-nums">
-          {fmt(sortedCategories.length)} دسته‌بندی ثبت شده
+          {fmt(sortedCategories.length)} تا دسته‌بندی داریم
         </p>
       </div>
 
       <div className="candy-glass-card rounded-[2rem] p-5 sm:p-6 divide-y divide-white/10">
         {sortedCategories.length === 0 ? (
           <p className="py-8 text-center text-sm text-[#948e9f]">
-            هنوز دسته‌بندی‌ای ثبت نشده است.
+            هنوز هیچ دسته‌بندی نساختیم!
           </p>
         ) : (
           sortedCategories.map((cat, idx) => {

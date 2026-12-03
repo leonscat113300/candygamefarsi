@@ -61,9 +61,37 @@ export const PublicFooter: React.FC = () => {
 
             <div className="space-y-3">
               <h3 className="font-display text-sm font-semibold text-white">
-                ارتباط با ما
+                اینجاها پیدامون کن
               </h3>
               <ul className="space-y-2.5">
+                {contact.cafeBazaarDeveloperUrl ? (
+                  <li>
+                    <a
+                      href={contact.cafeBazaarDeveloperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-[#cbc3d6] hover:text-white transition-colors"
+                    >
+                      <span>کافه‌بازار</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </li>
+                ) : null}
+
+                {contact.myketDeveloperUrl ? (
+                  <li>
+                    <a
+                      href={contact.myketDeveloperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-[#cbc3d6] hover:text-white transition-colors"
+                    >
+                      <span>مایکت</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </li>
+                ) : null}
+
                 {contact.googlePlayDeveloperUrl ? (
                   <li>
                     <a
@@ -72,7 +100,7 @@ export const PublicFooter: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm text-[#cbc3d6] hover:text-white transition-colors"
                     >
-                      <span>گوگل پلی</span>
+                      <span>گوگل‌پلی</span>
                       <ExternalLink size={12} />
                     </a>
                   </li>
@@ -111,7 +139,7 @@ export const PublicFooter: React.FC = () => {
           <p>
             © {year} {navigation.footer.copyrightText}
           </p>
-          <p>استودیو بازی‌های اندروید و گوگل پلی</p>
+          <p>استودیو بازی‌های اندروید — کافه‌بازار، مایکت و گوگل‌پلی</p>
         </div>
       </div>
     </footer>

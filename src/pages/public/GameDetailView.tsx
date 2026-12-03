@@ -11,6 +11,7 @@ import {
 import { GameIcon } from '../../components/shared/GameIcon';
 import { GooglePlayIcon } from '../../components/shared/GooglePlayIcon';
 import { SEOHead } from '../../components/shared/SEOHead';
+import { CafeBazaarIcon, MyketIcon } from '../../components/shared/StoreIcons';
 import { Button } from '../../components/ui/Button';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { useContent } from '../../hooks/useContent';
@@ -103,17 +104,17 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
     return (
       <section className="mx-auto max-w-4xl px-5 sm:px-8 py-20 text-center space-y-4">
         <h1 className="font-display text-3xl font-bold text-white">
-          بازی یافت نشد
+          این بازی پیدا نشد!
         </h1>
         <p className="text-sm text-[#cbc3d6]">
-          بازی مورد نظر شما در کاتالوگ کندی گیم پیدا نشد.
+          بازی‌ای که دنبالش بودی تو لیست بازی‌های کندی گیم نیست.
         </p>
         <Link to="/games" className="inline-block">
           <Button
             variant="primary"
             leftIcon={<ArrowLeft size={16} className="rtl:rotate-180" />}
           >
-            بازگشت به بازی‌ها
+            برگشت به بازی‌هامون
           </Button>
         </Link>
       </section>
@@ -129,11 +130,11 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
       : undefined;
 
   const overviewHeading =
-    pageContent?.sections.overview?.heading || 'درباره بازی';
+    pageContent?.sections.overview?.heading || 'داستان بازی چیه؟';
   const highlightsHeading =
-    pageContent?.sections.highlights?.heading || 'ویژگی‌های کلیدی';
+    pageContent?.sections.highlights?.heading || 'چرا انقدر باحاله؟';
   const galleryHeading =
-    pageContent?.sections.gallery?.heading || 'تصاویر و اسکرین‌شات‌ها';
+    pageContent?.sections.gallery?.heading || 'عکس‌ها و اسکرین‌شات‌های بازی';
 
   const gameJsonLd = {
     '@context': 'https://schema.org',
@@ -167,13 +168,13 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'خانه',
+            name: 'خونه',
             item: 'https://candygame.bond/',
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'بازی‌ها',
+            name: 'بازی‌هامون',
             item: 'https://candygame.bond/games.html',
           },
           {
@@ -203,12 +204,12 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
             className="inline-flex items-center gap-2 text-sm text-[#cbc3d6] hover:text-white transition-colors"
           >
             <ArrowLeft size={16} className="rtl:rotate-180" />
-            <span>بازگشت به بازی‌ها</span>
+            <span>برگشت به بازی‌هامون</span>
           </Link>
         </div>
 
         {/* معرفی بازی */}
-        <div className="candy-glass-card rounded-[2.5rem] p-7 sm:p-10 lg:p-12">
+        <div className="candy-glass-card rounded-[2.5rem] p-7 sm:p-10 lg:p-12 space-y-7">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <GameIcon game={game} size="xl" />
@@ -218,7 +219,7 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                     <StatusBadge status="tag" label={category.name} />
                   ) : null}
                   {game.featured ? (
-                    <StatusBadge status="featured" label="عنوان برگزیده" />
+                    <StatusBadge status="featured" label="پیشنهاد ویژه" />
                   ) : null}
                 </div>
 
@@ -237,12 +238,8 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    {game.googlePlayUrl ? (
-                      <GooglePlayIcon size={14} />
-                    ) : (
-                      <Store size={14} className="text-[#BDA7FF]" />
-                    )}
-                    فروشگاه: {game.storeName}
+                    <Store size={14} className="text-[#BDA7FF]" />
+                    استورها: {game.storeName}
                   </span>
                   {game.version ? (
                     <>
@@ -253,8 +250,58 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {/* لینک‌های دانلود از استورها: کافه‌بازار، مایکت و گوگل‌پلی */}
+          <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm font-medium text-[#cebdff]">
+              از کدوم استور می‌خوای دانلودش کنی؟
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {game.cafeBazaarUrl ? (
+                <a
+                  href={game.cafeBazaarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    variant="primary"
+                    size="md"
+                    leftIcon={<CafeBazaarIcon size={18} />}
+                    rightIcon={<ExternalLink size={15} />}
+                  >
+                    دانلود از کافه‌بازار
+                  </Button>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151123] border border-[#18B85A]/30 text-xs sm:text-sm text-[#cbc3d6]">
+                  <CafeBazaarIcon size={17} />
+                  <span>کافه‌بازار (به‌زودی)</span>
+                </span>
+              )}
+
+              {game.myketUrl ? (
+                <a
+                  href={game.myketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    variant="primary"
+                    size="md"
+                    leftIcon={<MyketIcon size={18} />}
+                    rightIcon={<ExternalLink size={15} />}
+                  >
+                    دانلود از مایکت
+                  </Button>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151123] border border-[#0095F6]/30 text-xs sm:text-sm text-[#cbc3d6]">
+                  <MyketIcon size={17} />
+                  <span>مایکت (به‌زودی)</span>
+                </span>
+              )}
+
               {game.googlePlayUrl ? (
                 <a
                   href={game.googlePlayUrl}
@@ -262,18 +309,19 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                   rel="noopener noreferrer"
                 >
                   <Button
-                    variant="primary"
-                    size="lg"
-                    leftIcon={<GooglePlayIcon size={19} />}
-                    rightIcon={<ExternalLink size={16} />}
+                    variant="secondary"
+                    size="md"
+                    leftIcon={<GooglePlayIcon size={18} />}
+                    rightIcon={<ExternalLink size={15} />}
                   >
-                    {pageContent?.hero.primaryCtaLabel || 'دریافت از گوگل پلی'}
+                    دانلود از گوگل‌پلی
                   </Button>
                 </a>
               ) : (
-                <div className="px-5 py-3 rounded-full bg-[#151123] border border-[#BDA7FF]/20 text-xs sm:text-sm text-[#cbc3d6]">
-                  پیوند گوگل پلی هنوز ثبت نشده است
-                </div>
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151123] border border-[#BDA7FF]/20 text-xs sm:text-sm text-[#cbc3d6]">
+                  <GooglePlayIcon size={17} />
+                  <span>گوگل‌پلی (به‌زودی)</span>
+                </span>
               )}
             </div>
           </div>
@@ -364,10 +412,10 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
             <div className="rounded-2xl bg-[#151123] border border-dashed border-[#BDA7FF]/20 p-10 text-center space-y-2">
               <ImageIcon size={28} className="mx-auto text-[#77718B]" />
               <p className="text-sm font-medium text-[#e7defa]">
-                هنوز تصویر گیم‌پلی برای این بازی ثبت نشده است
+                هنوز اسکرین‌شاتی برای این بازی نذاشتیم
               </p>
               <p className="text-xs text-[#948e9f]">
-                می‌توانید تصاویر تاییدشده بازی {game.name} را از بخش مدیریت بازی‌ها در پنل مدیریت اضافه کنید.
+                می‌تونی عکس‌های محیط بازی {game.name} رو از تو پنل مدیریت اضافه کنی.
               </p>
             </div>
           )}
