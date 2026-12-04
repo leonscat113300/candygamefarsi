@@ -57,7 +57,7 @@ export const SEOForm: React.FC<SEOFormProps> = ({
           {value.title || 'صفحه بدون عنوان'}
         </p>
         <p className="text-xs text-emerald-300/80 truncate" dir="ltr">
-          https://candygame.bond{value.canonicalUrl || '/'}
+          https://candystudio.ir{value.canonicalUrl || '/'}
         </p>
         <p className="text-xs text-[#cbc3d6] line-clamp-2">
           {value.description || 'هنوز توضیحاتی ثبت نشده است.'}

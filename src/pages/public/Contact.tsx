@@ -103,7 +103,7 @@ export const Contact: React.FC = () => {
       {
         '@type': 'ContactPage',
         name: 'تماس با کندی گیم',
-        url: 'https://candygame.bond/contact.html',
+        url: 'https://candystudio.ir/contact.html',
         description:
           store.seo.pages.contact?.description ||
           'از طریق ایمیل support@candygame.bond با کندی گیم در ارتباط باش.',
@@ -115,13 +115,13 @@ export const Contact: React.FC = () => {
             '@type': 'ListItem',
             position: 1,
             name: 'خونه',
-            item: 'https://candygame.bond/',
+            item: 'https://candystudio.ir/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'تماس با ما',
-            item: 'https://candygame.bond/contact.html',
+            item: 'https://candystudio.ir/contact.html',
           },
         ],
       },

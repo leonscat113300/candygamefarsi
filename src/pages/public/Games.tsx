@@ -35,7 +35,7 @@ export const Games: React.FC = () => {
       {
         '@type': 'CollectionPage',
         name: 'لیست بازی‌های اندروید کندی گیم',
-        url: 'https://candygame.bond/games.html',
+        url: 'https://candystudio.ir/games.html',
         description:
           store.seo.pages.games?.description ||
           'همه بازی‌های اندرویدی کندی گیم رو ببین.',
@@ -47,13 +47,13 @@ export const Games: React.FC = () => {
             '@type': 'ListItem',
             position: 1,
             name: 'خونه',
-            item: 'https://candygame.bond/',
+            item: 'https://candystudio.ir/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'بازی‌هامون',
-            item: 'https://candygame.bond/games.html',
+            item: 'https://candystudio.ir/games.html',
           },
         ],
       },
@@ -67,7 +67,7 @@ export const Games: React.FC = () => {
             name: g.name,
             applicationCategory: 'GameApplication',
             operatingSystem: g.platform.join(', ') || 'Android',
-            url: `https://candygame.bond/${g.slug}.html`,
+            url: `https://candystudio.ir/${g.slug}.html`,
             description: g.shortDescription,
             offers: {
               '@type': 'Offer',

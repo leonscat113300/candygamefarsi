@@ -22,7 +22,7 @@ export const AboutUs: React.FC = () => {
       {
         '@type': 'AboutPage',
         name: 'درباره کندی گیم',
-        url: 'https://candygame.bond/about.html',
+        url: 'https://candystudio.ir/about.html',
         description: store.seo.pages.about?.description || studio.shortBio,
       },
       {
@@ -32,13 +32,13 @@ export const AboutUs: React.FC = () => {
             '@type': 'ListItem',
             position: 1,
             name: 'خونه',
-            item: 'https://candygame.bond/',
+            item: 'https://candystudio.ir/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'ما کی هستیم؟',
-            item: 'https://candygame.bond/about.html',
+            item: 'https://candystudio.ir/about.html',
           },
         ],
       },

@@ -285,6 +285,10 @@ async function startServer(): Promise<void> {
   app.set('trust proxy', 1);
 
   const defaultSiteOrigins = [
+    'http://candystudio.ir',
+    'https://candystudio.ir',
+    'http://www.candystudio.ir',
+    'https://www.candystudio.ir',
     'http://candygame.bond',
     'https://candygame.bond',
     'http://www.candygame.bond',

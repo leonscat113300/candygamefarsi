@@ -26,21 +26,21 @@ export const Home: React.FC = () => {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://candygame.bond/#organization',
+        '@id': 'https://candystudio.ir/#organization',
         name: store.studio.studioName || 'کندی گیم',
-        url: 'https://candygame.bond/',
-        logo: 'https://candygame.bond/assets/aistudio/Candy_Team_Game_Studio_Logo_c7b30204.webp',
+        url: 'https://candystudio.ir/',
+        logo: 'https://candystudio.ir/assets/aistudio/Candy_Team_Game_Studio_Logo_c7b30204.webp',
         email: store.contact.email || 'support@candygame.bond',
         description: store.studio.shortBio,
         sameAs: store.contact.socialLinks.map((s) => s.url).filter(Boolean),
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://candygame.bond/#website',
+        '@id': 'https://candystudio.ir/#website',
         name: store.studio.studioName || 'کندی گیم',
-        url: 'https://candygame.bond/',
+        url: 'https://candystudio.ir/',
         inLanguage: 'fa-IR',
-        publisher: { '@id': 'https://candygame.bond/#organization' },
+        publisher: { '@id': 'https://candystudio.ir/#organization' },
       },
       {
         '@type': 'ItemList',
@@ -53,7 +53,7 @@ export const Home: React.FC = () => {
             name: g.name,
             applicationCategory: 'GameApplication',
             operatingSystem: g.platform.join(', ') || 'Android',
-            url: `https://candygame.bond/${g.slug}.html`,
+            url: `https://candystudio.ir/${g.slug}.html`,
             description: g.shortDescription,
             offers: {
               '@type': 'Offer',

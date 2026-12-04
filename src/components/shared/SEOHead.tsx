@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { SEOData } from '../../types/content';
 import { STUDIO_ASSETS } from '../../content/assets';
 
-export const SITE_ORIGIN = 'https://candygame.bond';
+export const SITE_ORIGIN = 'https://candystudio.ir';
 
 export interface SEOHeadProps {
   seo?: Partial<SEOData>;
