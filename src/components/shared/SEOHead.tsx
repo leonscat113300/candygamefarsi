@@ -59,9 +59,13 @@ function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
   el.setAttribute('href', href);
 }
 
-function resolveAbsoluteUrl(value?: string, fallbackPath = '/'): string {
+function resolveAbsoluteUrl(value?: string, fallbackPath?: string): string {
   const origin = getActiveSiteOrigin();
-  const raw = (value || fallbackPath).trim();
+  const dynamicPath =
+    typeof window !== 'undefined' && window.location.pathname
+      ? window.location.pathname
+      : '/';
+  const raw = (value || fallbackPath || dynamicPath).trim();
   if (/^https?:\/\//i.test(raw)) return raw;
   const cleaned = raw.startsWith('./') ? raw.slice(1) : raw;
   return `${origin}${cleaned.startsWith('/') ? cleaned : `/${cleaned}`}`;
@@ -80,7 +84,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   useEffect(() => {
     const title = seo?.title || fallbackTitle;
     const description = seo?.description || fallbackDescription;
-    const resolvedCanonical = resolveAbsoluteUrl(seo?.canonicalUrl, '/');
+    const resolvedCanonical = resolveAbsoluteUrl(seo?.canonicalUrl);
     const resolvedImage = resolveAbsoluteUrl(
       seo?.ogImage || STUDIO_ASSETS.homeHeroStudio.url
     );
@@ -101,6 +105,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:url', resolvedCanonical);
     upsertMetaTag('property', 'og:image', resolvedImage);
+    upsertMetaTag('property', 'og:image:secure_url', resolvedImage);
     upsertMetaTag('property', 'og:image:alt', title);
 
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');

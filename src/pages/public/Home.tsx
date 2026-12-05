@@ -7,6 +7,25 @@ import { Button } from '../../components/ui/Button';
 import { STUDIO_ASSETS } from '../../content/assets';
 import { useContent } from '../../hooks/useContent';
 
+const HOME_FAQS = [
+  {
+    q: 'بازی‌های کندی گیم (CandyGame) رو از کجا دانلود کنیم؟',
+    a: 'همه بازی‌های اندرویدی ما مثل «چالش هوش» و «دنیای رنگ‌ها» به‌صورت رایگان توی کافه‌بازار، مایکت و گوگل‌پلی قابل دریافتن.',
+  },
+  {
+    q: 'آیا بازی چالش هوش بدون اینترنت کار می‌کنه؟',
+    a: 'آره! چالش هوش کاملاً آفلاینه و توی مترو، سفر یا هر جایی که نت نداری بدون هیچ مشکلی می‌تونی بازیش کنی.',
+  },
+  {
+    q: 'بازی دنیای رنگ‌ها مناسب چه سنیه؟',
+    a: 'دنیای رنگ‌ها یه محیط امن، شاد و ساده داره که مخصوص بچه‌ها و همه کسایی ساخته شده که عاشق نقاشی و رنگ‌آمیزی‌ان.',
+  },
+  {
+    q: 'چطور می‌تونیم به تیم کندی گیم پیشنهاد بدیم یا باگ گزارش کنیم؟',
+    a: 'خیلی راحت از صفحه تماس با ما داخل سایت یا ایمیل support@candygame.bond برامون پیام بفرست؛ سریع می‌خونیمش.',
+  },
+];
+
 export const Home: React.FC = () => {
   const { store } = useContent();
   const [heroFallbackFailed, setHeroFallbackFailed] = useState(false);
@@ -62,6 +81,17 @@ export const Home: React.FC = () => {
               price: '0',
               priceCurrency: 'USD',
             },
+          },
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: HOME_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
           },
         })),
       },
@@ -225,6 +255,30 @@ export const Home: React.FC = () => {
           </div>
         </section>
       ) : null}
+
+      {/* سوالات پرتکرار */}
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-14 lg:py-16 border-t border-white/5">
+        <div className="space-y-2 max-w-2xl mb-8">
+          <p className="text-xs font-semibold text-[#BDA7FF]">سوال‌های رایج</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+            چند تا سوال که شاید برات پیش بیاد
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {HOME_FAQS.map((faq) => (
+            <article
+              key={faq.q}
+              className="candy-glass-card rounded-[1.75rem] p-6 space-y-2"
+            >
+              <h3 className="font-display text-base sm:text-lg font-semibold text-white">
+                {faq.q}
+              </h3>
+              <p className="text-sm text-[#cbc3d6] leading-relaxed">{faq.a}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* دعوت به اقدام پایانی */}
       {ctaSection ? (

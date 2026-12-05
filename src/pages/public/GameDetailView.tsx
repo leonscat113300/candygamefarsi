@@ -144,8 +144,15 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
         name: game.name,
         applicationCategory: 'GameApplication',
         operatingSystem: game.platform.join(', ') || 'Android',
+        inLanguage: ['fa', 'en'],
         description: game.seo?.description || game.shortDescription,
         url: `https://candystudio.ir/${game.slug}.html`,
+        ...(game.cafeBazaarUrl || game.myketUrl || game.googlePlayUrl
+          ? {
+              installUrl:
+                game.cafeBazaarUrl || game.myketUrl || game.googlePlayUrl,
+            }
+          : {}),
         author: {
           '@type': 'Organization',
           name: store.studio.studioName || 'کندی گیم',
