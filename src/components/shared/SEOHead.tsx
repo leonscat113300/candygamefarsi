@@ -2,7 +2,23 @@ import React, { useEffect } from 'react';
 import { SEOData } from '../../types/content';
 import { STUDIO_ASSETS } from '../../content/assets';
 
-export const SITE_ORIGIN = 'https://candystudio.ir';
+export const DEFAULT_SITE_ORIGIN = 'https://candystudio.ir';
+
+export function getActiveSiteOrigin(): string {
+  if (typeof window === 'undefined') return DEFAULT_SITE_ORIGIN;
+  const host = window.location.hostname || '';
+  if (
+    !host ||
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.endsWith('.run.app')
+  ) {
+    return DEFAULT_SITE_ORIGIN;
+  }
+  return window.location.origin;
+}
+
+export const SITE_ORIGIN = DEFAULT_SITE_ORIGIN;
 
 export interface SEOHeadProps {
   seo?: Partial<SEOData>;
@@ -27,17 +43,34 @@ function upsertMetaTag(
   el.setAttribute('content', content);
 }
 
+function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]`;
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (hreflang) {
+      el.setAttribute('hreflang', hreflang);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 function resolveAbsoluteUrl(value?: string, fallbackPath = '/'): string {
+  const origin = getActiveSiteOrigin();
   const raw = (value || fallbackPath).trim();
   if (/^https?:\/\//i.test(raw)) return raw;
   const cleaned = raw.startsWith('./') ? raw.slice(1) : raw;
-  return `${SITE_ORIGIN}${cleaned.startsWith('/') ? cleaned : `/${cleaned}`}`;
+  return `${origin}${cleaned.startsWith('/') ? cleaned : `/${cleaned}`}`;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
   seo,
-  fallbackTitle = 'کندی گیم — استودیو بازی‌سازی موبایل | چالش هوش و دنیای رنگ‌ها',
-  fallbackDescription = 'کندی گیم یه استودیو مستقل بازی‌سازی موبایله که بازی‌های «چالش هوش» و «دنیای رنگ‌ها» رو برای اندروید تو کافه‌بازار، مایکت و گوگل‌پلی منتشر می‌کنه.',
+  fallbackTitle = 'کندی گیم (CandyGame) — استودیو بازی‌سازی موبایل',
+  fallbackDescription = 'بازی‌های فکری و رنگ‌آمیزی اندروید مثل چالش هوش و دنیای رنگ‌ها رو از استودیو کندی گیم بشناس؛ دانلود رایگان از کافه‌بازار، مایکت و گوگل‌پلی.',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd,
 }) => {
@@ -61,24 +94,24 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     }
 
     upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:site_name', 'کندی گیم');
+    upsertMetaTag('property', 'og:site_name', 'کندی گیم — CandyGame');
+    upsertMetaTag('property', 'og:locale', 'fa_IR');
+    upsertMetaTag('property', 'og:locale:alternate', 'en_US');
     upsertMetaTag('property', 'og:title', title);
     upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:url', resolvedCanonical);
     upsertMetaTag('property', 'og:image', resolvedImage);
+    upsertMetaTag('property', 'og:image:alt', title);
 
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', title);
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', resolvedImage);
+    upsertMetaTag('name', 'twitter:image:alt', title);
 
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalTag);
-    }
-    canonicalTag.setAttribute('href', resolvedCanonical);
+    upsertLinkTag('canonical', resolvedCanonical);
+    upsertLinkTag('alternate', resolvedCanonical, 'fa');
+    upsertLinkTag('alternate', resolvedCanonical, 'x-default');
 
     if (jsonLdString) {
       let ldScript = document.getElementById('cg-jsonld');

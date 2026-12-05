@@ -20,8 +20,12 @@ import {
 } from '../types/content';
 import { ContentRepository } from './ContentRepository';
 
-const LEGACY_STORAGE_KEYS = ['candygame_cms_store_fa_v1', 'candygame_cms_store_v1'];
-const STORAGE_KEY = 'candygame_cms_store_fa_v2';
+const LEGACY_STORAGE_KEYS = [
+  'candygame_cms_store_fa_v2',
+  'candygame_cms_store_fa_v1',
+  'candygame_cms_store_v1',
+];
+const STORAGE_KEY = 'candygame_cms_store_fa_v3';
 
 function normalizeAssetUrl(url?: string): string {
   if (!url) return '';

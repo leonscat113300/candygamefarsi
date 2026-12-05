@@ -76,13 +76,14 @@ export const INITIAL_GAMES: Game[] = [
     featured: true,
     displayOrder: 1,
     seo: {
-      title: 'چالش هوش — بازی فکری و معمایی آفلاین | کندی گیم',
+      title: 'چالش هوش (Brain Challenge) — بازی فکری آفلاین | کندی گیم',
       description:
-        'مغزت رو با بازی «چالش هوش» از کندی گیم به چالش بکش! کلی معمای باحال، چیستان‌های فریبنده و جواب‌های غافلگیرکننده روی اندروید، همیشه و بدون اینترنت.',
+        'مغزت رو با بازی چالش هوش (Brain Challenge) محک بزن! معماهای فکری و چیستان‌های بامزه رو روی اندروید بدون نیاز به اینترنت بازی کن و لذت ببر.',
       canonicalUrl: '/brain-challenge.html',
       ogImage: STUDIO_ASSETS.brainChallengeIcon.url,
       keywords: [
         'چالش هوش',
+        'Brain Challenge',
         'بازی معمایی',
         'بازی فکری آفلاین اندروید',
         'دانلود چالش هوش کافه بازار',
@@ -135,13 +136,14 @@ export const INITIAL_GAMES: Game[] = [
     featured: true,
     displayOrder: 2,
     seo: {
-      title: 'دنیای رنگ‌ها — بازی رنگ‌آمیزی شاد و خلاقانه | کندی گیم',
+      title: 'دنیای رنگ‌ها (Color World) — بازی رنگ‌آمیزی | کندی گیم',
       description:
-        'بیا تو دنیای رنگ‌ها از استودیو کندی گیم! شخصیت‌های بامزه رو رنگ کن، با رنگ‌های شاد نقاشی بکش و روی اندروید کلی سرگرم شو.',
+        'وارد دنیای رنگ‌ها (Color World) از کندی گیم شو! شخصیت‌های بامزه رو نقاشی کن و با کلی رنگ شاد یه سرگرمی خلاقانه روی اندروید بساز.',
       canonicalUrl: '/color-world.html',
       ogImage: STUDIO_ASSETS.colorWorldIcon.url,
       keywords: [
         'دنیای رنگ‌ها',
+        'Color World',
         'بازی رنگ‌آمیزی بچه‌ها',
         'نقاشی اندروید',
         'دانلود دنیای رنگ‌ها کافه بازار',
