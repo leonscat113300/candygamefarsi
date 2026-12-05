@@ -22,15 +22,19 @@ import {
 import { ContentRepository } from './ContentRepository';
 
 const LEGACY_STORAGE_KEYS = [
+  'candygame_cms_store_fa_v4',
   'candygame_cms_store_fa_v3',
   'candygame_cms_store_fa_v2',
   'candygame_cms_store_fa_v1',
   'candygame_cms_store_v1',
 ];
-const STORAGE_KEY = 'candygame_cms_store_fa_v4';
+const STORAGE_KEY = 'candygame_cms_store_fa_v5';
 
 const ASSET_URL_BY_FILENAME = new Map<string, string>(
-  Object.values(STUDIO_ASSETS).map((entry) => [entry.expectedFilename, entry.url])
+  Object.values(STUDIO_ASSETS).flatMap((entry) => [
+    [entry.expectedFilename, entry.url],
+    ...(entry.legacyFilenames || []).map((legacy): [string, string] => [legacy, entry.url]),
+  ])
 );
 
 function normalizeAssetUrl(url?: string): string {

@@ -402,7 +402,11 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                   <img
                     src={src}
                     alt={`${game.name} تصویر ${idx + 1}`}
-                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </div>

@@ -4,15 +4,19 @@ import aboutValueClarityImg from '../assets/images/about_value_clarity_179567711
 import aboutValueCraftImg from '../assets/images/about_value_craft_1795677111493.jpg';
 import aboutValueEngineeringImg from '../assets/images/about_value_engineering_1795677112020.jpg';
 import aboutVisionImg from '../assets/images/about_vision_1795678955304.jpg';
+import brainChallengeIconImg from '../assets/images/brain_challenge_icon.webp';
+import colorWorldIconImg from '../assets/images/color_world_icon.webp';
 import heroMobileStudioImg from '../assets/images/hero_mobile_studio_1795718243643.jpg';
 import pillarErgonomicsImg from '../assets/images/pillar_ergonomics_1795677108435.jpg';
 import pillarReplayabilityImg from '../assets/images/pillar_replayability_1795677109473.jpg';
 import pillarVisualIdentityImg from '../assets/images/pillar_visual_identity_1795677109221.jpg';
+import studioLogoImg from '../assets/images/studio_logo.webp';
 
 export interface AssetEntry {
   id: string;
   label: string;
   expectedFilename: string;
+  legacyFilenames?: string[];
   url: string;
   kind: 'logo' | 'game-icon' | 'screenshot' | 'og-image' | 'illustration';
   fallbackKey: 'candygame-logo' | 'brain-challenge' | 'color-world' | 'generic-game';
@@ -25,24 +29,27 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
   logo: {
     id: 'studio-logo',
     label: 'لوگوی استودیو کندی گیم',
-    expectedFilename: 'Candy_Team_Game_Studio_Logo_c7b30204.webp',
-    url: './assets/aistudio/Candy_Team_Game_Studio_Logo_c7b30204.webp',
+    expectedFilename: 'studio_logo.webp',
+    legacyFilenames: ['Candy_Team_Game_Studio_Logo_c7b30204.webp'],
+    url: studioLogoImg,
     kind: 'logo',
     fallbackKey: 'candygame-logo',
   },
   brainChallengeIcon: {
     id: 'brain-challenge-icon',
     label: 'آیکون بازی چالش هوش',
-    expectedFilename: 'Kawaii_Brain_Puzzle_Icon-Photoroom_d3e2b289.png',
-    url: './assets/aistudio/Kawaii_Brain_Puzzle_Icon-Photoroom_d3e2b289.png',
+    expectedFilename: 'brain_challenge_icon.webp',
+    legacyFilenames: ['Kawaii_Brain_Puzzle_Icon-Photoroom_d3e2b289.png'],
+    url: brainChallengeIconImg,
     kind: 'game-icon',
     fallbackKey: 'brain-challenge',
   },
   colorWorldIcon: {
     id: 'color-world-icon',
     label: 'آیکون بازی دنیای رنگ‌ها',
-    expectedFilename: 'gyf-Photoroom_3378e090.png',
-    url: './assets/aistudio/gyf-Photoroom_3378e090.png',
+    expectedFilename: 'color_world_icon.webp',
+    legacyFilenames: ['gyf-Photoroom_3378e090.png'],
+    url: colorWorldIconImg,
     kind: 'game-icon',
     fallbackKey: 'color-world',
   },

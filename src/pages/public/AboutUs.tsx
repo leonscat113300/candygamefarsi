@@ -86,7 +86,9 @@ export const AboutUs: React.FC = () => {
                   alt={storySection.heading || 'قصه ما از کجا شروع شد؟'}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
               </div>
@@ -109,7 +111,9 @@ export const AboutUs: React.FC = () => {
                   alt={missionSection.heading || 'ماموریتمون چیه؟'}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
               </div>
@@ -132,7 +136,9 @@ export const AboutUs: React.FC = () => {
                   alt={visionSection.heading || 'نگاهمون به آینده'}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
               </div>
@@ -172,7 +178,9 @@ export const AboutUs: React.FC = () => {
                         alt={val.title}
                         loading="lazy"
                         decoding="async"
-                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
                         className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                       />
                     </div>

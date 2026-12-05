@@ -205,7 +205,9 @@ export const Home: React.FC = () => {
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
-                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                     />
                   </div>
