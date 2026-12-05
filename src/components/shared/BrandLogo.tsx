@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Gamepad2 } from 'lucide-react';
 import { useContent } from '../../hooks/useContent';
 
@@ -10,14 +10,20 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ compact = false }) => {
   const { store } = useContent();
   const studioName = store?.studio.studioName || 'کندی گیم';
   const logoSrc = store?.studio.logo || '';
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [logoSrc]);
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
-      {logoSrc ? (
+      {logoSrc && !imgFailed ? (
         <img
           src={logoSrc}
           alt={studioName}
-          referrerPolicy="no-referrer"
+          decoding="async"
+          onError={() => setImgFailed(true)}
           className="h-10 sm:h-11 w-auto max-w-[140px] rounded-xl object-contain bg-black/70 border border-[#BDA7FF]/25 px-1.5 py-0.5 shadow-[0_0_16px_rgba(118,82,214,0.3)]"
         />
       ) : (

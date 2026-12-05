@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Brain, Gamepad2, Palette } from 'lucide-react';
 import { Game } from '../../types/content';
 
@@ -13,6 +13,12 @@ export const GameIcon: React.FC<GameIconProps> = ({
   size = 'md',
   className = '',
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [game.icon]);
+
   const sizeClasses: Record<NonNullable<GameIconProps['size']>, string> = {
     sm: 'w-11 h-11 rounded-xl',
     md: 'w-16 h-16 rounded-2xl',
@@ -36,7 +42,7 @@ export const GameIcon: React.FC<GameIconProps> = ({
       ? 'from-[#8a65e8] via-[#7652D6] to-[#4d3988]'
       : 'from-[#4f3887] to-[#272143]';
 
-  if (game.icon) {
+  if (game.icon && !imgFailed) {
     return (
       <div
         className={`${sizeClasses[size]} shrink-0 flex items-center justify-center overflow-hidden ${className}`}
@@ -46,7 +52,7 @@ export const GameIcon: React.FC<GameIconProps> = ({
           alt={game.name}
           loading="lazy"
           decoding="async"
-          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
           className="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(118,82,214,0.35)]"
         />
       </div>

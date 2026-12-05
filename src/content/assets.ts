@@ -1,3 +1,14 @@
+import aboutMissionVisionImg from '../assets/images/about_mission_vision_1795677109801.jpg';
+import aboutStudioStoryImg from '../assets/images/about_studio_story_1795677109027.jpg';
+import aboutValueClarityImg from '../assets/images/about_value_clarity_1795677110888.jpg';
+import aboutValueCraftImg from '../assets/images/about_value_craft_1795677111493.jpg';
+import aboutValueEngineeringImg from '../assets/images/about_value_engineering_1795677112020.jpg';
+import aboutVisionImg from '../assets/images/about_vision_1795678955304.jpg';
+import heroMobileStudioImg from '../assets/images/hero_mobile_studio_1795718243643.jpg';
+import pillarErgonomicsImg from '../assets/images/pillar_ergonomics_1795677108435.jpg';
+import pillarReplayabilityImg from '../assets/images/pillar_replayability_1795677109473.jpg';
+import pillarVisualIdentityImg from '../assets/images/pillar_visual_identity_1795677109221.jpg';
+
 export interface AssetEntry {
   id: string;
   label: string;
@@ -39,7 +50,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'pillar-ergonomics',
     label: 'تصویر خوش‌دست بودن روی موبایل',
     expectedFilename: 'pillar_ergonomics_1795677108435.jpg',
-    url: './src/assets/images/pillar_ergonomics_1795677108435.jpg',
+    url: pillarErgonomicsImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -47,7 +58,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'pillar-visual-identity',
     label: 'تصویر رنگ و لعاب شاد بازی‌ها',
     expectedFilename: 'pillar_visual_identity_1795677109221.jpg',
-    url: './src/assets/images/pillar_visual_identity_1795677109221.jpg',
+    url: pillarVisualIdentityImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -55,7 +66,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'pillar-replayability',
     label: 'تصویر بازی‌هایی که تکراری نمی‌شن',
     expectedFilename: 'pillar_replayability_1795677109473.jpg',
-    url: './src/assets/images/pillar_replayability_1795677109473.jpg',
+    url: pillarReplayabilityImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -63,7 +74,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-studio-story',
     label: 'تصویر داستان استودیومون',
     expectedFilename: 'about_studio_story_1795677109027.jpg',
-    url: './src/assets/images/about_studio_story_1795677109027.jpg',
+    url: aboutStudioStoryImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -71,7 +82,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-mission-vision',
     label: 'تصویر ماموریتمون',
     expectedFilename: 'about_mission_vision_1795677109801.jpg',
-    url: './src/assets/images/about_mission_vision_1795677109801.jpg',
+    url: aboutMissionVisionImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -79,7 +90,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-vision',
     label: 'تصویر نگاهمون به آینده',
     expectedFilename: 'about_vision_1795678955304.jpg',
-    url: './src/assets/images/about_vision_1795678955304.jpg',
+    url: aboutVisionImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -87,7 +98,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-value-clarity',
     label: 'تصویر سادگی و راحتی بازیکن',
     expectedFilename: 'about_value_clarity_1795677110888.jpg',
-    url: './src/assets/images/about_value_clarity_1795677110888.jpg',
+    url: aboutValueClarityImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -95,7 +106,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-value-craft',
     label: 'تصویر ظرافت و جزئیات',
     expectedFilename: 'about_value_craft_1795677111493.jpg',
-    url: './src/assets/images/about_value_craft_1795677111493.jpg',
+    url: aboutValueCraftImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -103,7 +114,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'about-value-engineering',
     label: 'تصویر اجرای سبک و بی‌نقص',
     expectedFilename: 'about_value_engineering_1795677112020.jpg',
-    url: './src/assets/images/about_value_engineering_1795677112020.jpg',
+    url: aboutValueEngineeringImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
@@ -111,7 +122,7 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     id: 'home-hero-studio',
     label: 'فضای کاری استودیو موبایل کندی گیم',
     expectedFilename: 'hero_mobile_studio_1795718243643.jpg',
-    url: './src/assets/images/hero_mobile_studio_1795718243643.jpg',
+    url: heroMobileStudioImg,
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },

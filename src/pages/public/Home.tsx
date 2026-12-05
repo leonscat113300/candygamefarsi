@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { GameGrid } from '../../components/shared/GameGrid';
 import { SEOHead } from '../../components/shared/SEOHead';
 import { Button } from '../../components/ui/Button';
+import { STUDIO_ASSETS } from '../../content/assets';
 import { useContent } from '../../hooks/useContent';
 
 export const Home: React.FC = () => {
   const { store } = useContent();
+  const [heroFallbackFailed, setHeroFallbackFailed] = useState(false);
   if (!store) return null;
 
   const page = store.pages.home;
@@ -113,23 +115,26 @@ export const Home: React.FC = () => {
 
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/3] w-full rounded-[2rem] overflow-hidden border border-[#BDA7FF]/20 bg-gradient-to-br from-[#272143] via-[#1f1a35] to-[#151123] shadow-[0_18px_45px_-10px_rgba(10,8,18,0.75)]">
-              <img
-                src={
-                  page.hero.image ||
-                  './src/assets/images/hero_mobile_studio_1795718243643.jpg'
-                }
-                alt="میز کار استودیو بازی‌سازی موبایل کندی گیم با بازی‌های فکری و رنگ‌آمیزی"
-                width={1200}
-                height={900}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
+              {!heroFallbackFailed ? (
+                <img
+                  src={page.hero.image || STUDIO_ASSETS.homeHeroStudio.url}
+                  alt="میز کار استودیو بازی‌سازی موبایل کندی گیم با بازی‌های فکری و رنگ‌آمیزی"
+                  width={1200}
+                  height={900}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const fallback = STUDIO_ASSETS.homeHeroStudio.url;
+                    if (e.currentTarget.getAttribute('src') !== fallback) {
+                      e.currentTarget.src = fallback;
+                    } else {
+                      setHeroFallbackFailed(true);
+                    }
+                  }}
+                />
+              ) : null}
             </div>
           </div>
         </div>

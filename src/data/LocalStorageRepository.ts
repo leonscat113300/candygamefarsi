@@ -1,3 +1,4 @@
+import { STUDIO_ASSETS } from '../content/assets';
 import { INITIAL_CATEGORIES } from '../content/categories';
 import { INITIAL_GAMES } from '../content/games';
 import { INITIAL_NAVIGATION } from '../content/navigation';
@@ -21,18 +22,29 @@ import {
 import { ContentRepository } from './ContentRepository';
 
 const LEGACY_STORAGE_KEYS = [
+  'candygame_cms_store_fa_v3',
   'candygame_cms_store_fa_v2',
   'candygame_cms_store_fa_v1',
   'candygame_cms_store_v1',
 ];
-const STORAGE_KEY = 'candygame_cms_store_fa_v3';
+const STORAGE_KEY = 'candygame_cms_store_fa_v4';
+
+const ASSET_URL_BY_FILENAME = new Map<string, string>(
+  Object.values(STUDIO_ASSETS).map((entry) => [entry.expectedFilename, entry.url])
+);
 
 function normalizeAssetUrl(url?: string): string {
   if (!url) return '';
-  if (url.startsWith('/assets/') || url.startsWith('/src/assets/')) {
-    return `.${url}`;
+  const trimmed = url.trim();
+  for (const [filename, resolvedUrl] of ASSET_URL_BY_FILENAME.entries()) {
+    if (trimmed.includes(filename)) {
+      return resolvedUrl;
+    }
   }
-  return url;
+  if (trimmed.startsWith('/assets/') || trimmed.startsWith('/src/assets/')) {
+    return `.${trimmed}`;
+  }
+  return trimmed;
 }
 
 function cloneDefaults(): CandyGameDataStore {
